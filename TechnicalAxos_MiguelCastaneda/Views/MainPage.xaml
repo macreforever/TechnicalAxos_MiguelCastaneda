@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TechnicalAxos_MiguelCastaneda.Views.MainPage"
+             Title="MainPage">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Label for PackageId  -->
+            <Label 
+                Text="{Binding PackageId}" 
+                FontSize="20" 
+                TextColor="IndianRed"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <!-- Image -->
+            <Image 
+                Source="{Binding ImageSourcePath}"
+                HeightRequest="200"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+            <!-- Pick Button -->
+            <Button 
+                Text="Select image from gallery"
+                Command="{Binding PickPhotoCommand}" />
+
+            <!-- Countries Collection -->
+            <CollectionView ItemsSource="{Binding Countries}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Padding="10" Spacing="15">
+                            <Image Source="{Binding FlagPng}" WidthRequest="40" HeightRequest="25" Aspect="AspectFill"/>
+                            <Label Text="{Binding Name}" FontSize="16" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Countries Button -->
+            <Button 
+                Text="Load Countries"
+                Command="{Binding LoadCountriesCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
